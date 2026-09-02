@@ -1,0 +1,66 @@
+### Build — Java / Maven ###
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+.mvn/wrapper/maven-wrapper.jar
+
+### Build — Node / Next.js (frontend, phase 2) ###
+node_modules/
+.next/
+out/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+### Secrets and local configuration ###
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+**/application-secrets.properties
+**/application-secrets.yml
+*.pem
+*.key
+
+### Logs and local data ###
+*.log
+logs/
+/pgdata/
+
+### IDEs and editors ###
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+# Eclipse / STS
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+# VS Code
+.vscode/
+
+### Local documentation (not versioned) ###
+docs/
+
+### Tooling ###
+.claude/settings.local.json
+
+### OS ###
+.DS_Store
+Thumbs.db

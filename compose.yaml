@@ -1,0 +1,26 @@
+name: me-orienta
+
+services:
+  postgres:
+    image: 'postgres:16-alpine'
+    restart: unless-stopped
+    environment:
+      - 'POSTGRES_DB=${POSTGRES_DB:-meorienta}'
+      - 'POSTGRES_USER=${POSTGRES_USER:-meorienta}'
+      - 'POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secret}'
+      # Deterministic collation: rule output must not depend on the host locale
+      - 'POSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C'
+    ports:
+      # Host port is configurable to avoid clashing with a local PostgreSQL
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - 'postgres-data:/var/lib/postgresql/data'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres-data:
